@@ -98,3 +98,36 @@ def build_lang(orig, cats):
         sps = [build_strpack(c[a:a + b_], s) for (a, b_), s in zip(zip(co, cl), cat)]
         newc.append(rebuild_container(c, sps))
     return rebuild_container(orig, newc)
+
+
+def build_strpack_fixed(orig, strings):
+    """Like build_strpack but keep every string at its original offset when the new one fits
+    (some game data references these strings by byte offset); others are appended at the end."""
+    offs, lens = children(orig)
+    out = bytearray(orig[:max(o + l for o, l in zip(offs, lens))])
+    end = a16(len(out)); out += b'\0' * (end - len(out))
+    nos = []; nls = []
+    for o, l, s in zip(offs, lens, strings):
+        if s is None or not l:
+            nos.append(o); nls.append(l); continue
+        k = (s + '\0').encode('utf-16le')
+        if len(k) <= a16(l):
+            out[o:o + a16(l)] = k + b'\0' * (a16(l) - len(k)); nos.append(o)
+        else:
+            nos.append(len(out)); out += k + b'\0' * (a16(len(k)) - len(k))
+        nls.append(len(k))
+    n = len(offs); ot, lt = struct.unpack_from('<II', orig, 0x20)
+    struct.pack_into('<%dI' % n, out, ot, *nos)
+    struct.pack_into('<%dI' % n, out, lt, *nls)
+    struct.pack_into('<I', out, 0x10, len(out))
+    return bytes(out)
+
+
+def build_lang_fixed(orig, cats):
+    offs, lens = children(orig)
+    newc = []
+    for (o, l), cat in zip(zip(offs, lens), cats):
+        c = orig[o:o + l]
+        co, cl = children(c)
+        newc.append(rebuild_container(c, [build_strpack_fixed(c[a:a + b_], s) for (a, b_), s in zip(zip(co, cl), cat)]))
+    return rebuild_container(orig, newc)

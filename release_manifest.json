@@ -1,10 +1,10 @@
 {
- "version": "v1.1",
- "date": "2026-12-02",
+ "version": "v1.2",
+ "date": "2026-12-03",
  "game": "DEAD OR ALIVE 5 PLUS (Japan) / PCSG00167 / PS Vita (app 1.00, 1.01)",
- "asset": "DOA5Plus_Vita_KO_v1.1.zip",
- "asset_size": 7103324,
- "asset_sha256": "a15f07a9261e281cf55c925d8a7771987204b7ebfa1a7eeafa4d29975c2805d5",
+ "asset": "DOA5Plus_Vita_KO_v1.2.zip",
+ "asset_size": 7062406,
+ "asset_sha256": "835570e9fe872bc4b9d9ff9d924ee396da5d07e761d537a5a569a85df51ce8e6",
  "xdelta_options": "xdelta3 -e -0 -S none -A (no compression, no secondary compression, no application header)",
  "files": [
   {
@@ -23,9 +23,9 @@
    "source_size": 7770112,
    "source_md5": "ede2a6ad775b2c0a032824e542532087",
    "source_sha256": "ace6f132dadd0514de451d5fd9e6aedf11c77511e93523a9736d4dfe7a7d1847",
-   "xdelta_sha256": "0b5684d2434fef2171d2c003b8b75bda7236a0e61b7b7ab9ab0f9f0a71b34d8f",
-   "output_size": 7415808,
-   "output_sha256": "f35797a3dbe9948c96138105653f603b863477a9ede4e9e433d1e682941f1255"
+   "xdelta_sha256": "52af4518f7dae14d194d464c8a8f209991ffe0abe085eb64fd2ef59399889990",
+   "output_size": 7866368,
+   "output_sha256": "0e4f9ca163e298891ff10ee23c95123943f1c959924638ae53faa9f36fc6da41"
   },
   {
    "name": "patch_02_catalog.lnk",
@@ -33,9 +33,9 @@
    "source_size": 2727936,
    "source_md5": "c3a9eb9fa75f02d3119417d57fd95853",
    "source_sha256": "be91a909bf281983233a80029755c1130ce335f96226f7e1c1d7aab48a5a41c9",
-   "xdelta_sha256": "fabc201f6379e783652b94f0e19db981a1f1266485fdf3be68da12f262c132cb",
-   "output_size": 2609152,
-   "output_sha256": "34bd9628874107c9c5a75359ee0fb53e50e214480e190c5d76c981cb44653c89"
+   "xdelta_sha256": "40c100d2a285f70dd55a7d5efd2a4e950108b8d4d34304ad5572ae066e21a968",
+   "output_size": 2736128,
+   "output_sha256": "8426a87faca1e32cfee571a738728478b6f9ee900236888541024b24abb331e5"
   },
   {
    "name": "patch_02_title_update.lnk",
@@ -43,9 +43,9 @@
    "source_size": 622592,
    "source_md5": "0f363645bd20319697f91764494aba1a",
    "source_sha256": "6ae34e3e9d8cd7fe152a660def1b8ae0ba5ca591b87cf096127b726ceabb93ca",
-   "xdelta_sha256": "508704213d1749e13ae6e90ca8c39028e81f61a788899443d2e64697b78aab18",
-   "output_size": 602112,
-   "output_sha256": "8d855266bcdc44274d56a129eb22c8bbf8bc2d8f19e6f870cbe832be4964c9c5"
+   "xdelta_sha256": "d8bb9a746cb79fbbcc0611a44542551aedd767a8aa791f3f02e9483f5b2779f7",
+   "output_size": 632832,
+   "output_sha256": "a5edb81deaaddbbc9e2476129e5a15aeb96e98ccb1f828b7a561bb39ade05077"
   },
   {
    "name": "rtm_common.lnk",
@@ -63,9 +63,9 @@
    "source_size": 104255488,
    "source_md5": "e1a1af99af9b7aae182a5af29dc89afd",
    "source_sha256": "a4c0a6642c7c3b8bbac1f08c10b8359e37c1473d2b03236b153164f641719c17",
-   "xdelta_sha256": "3d42376a03cf50e8e712607524ede053651c8631b1515df2c90420a77a66f44f",
+   "xdelta_sha256": "1bac7f0d12a8e0b97d84590f2b1360d8184122ea3a8cc337904907fcf1c2d261",
    "output_size": 104255488,
-   "output_sha256": "aa68ae040b698ce7dafb7f91f5bfb116ed72ab268b362ad03d86cf9b849c553a"
+   "output_sha256": "aaf6214bff0606f1dc5cf00b6fa006e12538a29b4831d683fc03f3370c085092"
   },
   {
    "name": "sprite_ingame.lnk",
@@ -83,9 +83,9 @@
    "source_size": 15278080,
    "source_md5": "2fa256c7fa66b0a9656ad25c3f7b3c40",
    "source_sha256": "692d1ebed7c7c95cc301fd1b0443d739e4701c79fd0df4b5eb967b21e5676276",
-   "xdelta_sha256": "c9d49ec8e330f202f1e33caa57f6b4362bca916f53232e02ad93f9a4abac8e57",
+   "xdelta_sha256": "a35708dbdcd2c1b49afacc5de2db2b66f974003fad2604e968381240dd5b878a",
    "output_size": 15278080,
-   "output_sha256": "e13134074126b2775b2a67ae16e2a44ea87de9ab2fc087e29aabae459b17655f",
+   "output_sha256": "fdedc484f0d2b71f074c632279179de67facba3b53c0983fc4b1afb67941fae6",
    "note": "app 1.01 update only (ux0:patch/PCSG00167/)"
   }
  ]

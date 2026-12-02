@@ -1,7 +1,7 @@
 """Build Korean DOA5+ files into work/build/PCSG00167."""
 import sys, os, json, glob, re, struct
 sys.path.insert(0, os.path.dirname(__file__))
-from lang import read_lnk, write_lnk, parse_lang, build_lang
+from lang import read_lnk, write_lnk, parse_lang, build_lang_fixed as build_lang  # keep string offsets (game refers to some by offset)
 from font import FONTS, build_tnf_inplace, ks_hangul
 from img import render, encode_p8_linear
 from spr import ttnl, gxt_list, decode
