@@ -3,12 +3,13 @@ chcp 65001 >nul
 setlocal EnableDelayedExpansion
 cd /d "%~dp0"
 echo ============================================
-echo  데드 오어 얼라이브 5 플러스 PS Vita 한글패치 v1.0
+echo  데드 오어 얼라이브 5 플러스 PS Vita 한글패치 v1.1
 echo ============================================
 echo.
 echo  이 폴더에 다음 파일을 함께 두세요.
 echo   - xdelta3.exe (또는 xdelta.exe)
 echo   - 복호화된 원본 .lnk 7개 (ux0:app/PCSG00167/ 의 파일)
+echo   - 1.01 업데이트를 설치했다면 patch_cross_play.lnk 도 (ux0:patch/PCSG00167/ 의 파일)
 echo  결과는 rePatch\PCSG00167 폴더에 만들어집니다.
 echo.
 set "XD="
@@ -22,9 +23,11 @@ call :one patch_02_title_update 0f363645bd20319697f91764494aba1a
 call :one rtm_common 1cdbd9488eb4cca0de49fa064257c7e5
 call :one sprite_common e1a1af99af9b7aae182a5af29dc89afd
 call :one sprite_ingame f80e7a73bdcc7af04cf2e9212603a913
+set N=7
+if exist "patch_cross_play.lnk" (call :one patch_cross_play 2fa256c7fa66b0a9656ad25c3f7b3c40 & set N=8) else (echo [건너뜀] patch_cross_play.lnk 없음 - 1.00 그대로 쓰면 필요 없습니다)
 echo.
 if "%FAIL%"=="0" (
-  echo 완료: rePatch\PCSG00167 폴더의 7개 파일을
+  echo 완료: rePatch\PCSG00167 폴더의 !N!개 파일을
   echo   - 실기: ux0:rePatch/PCSG00167/ 에 복사 ^(rePatch 플러그인 필요^)
   echo   - Vita3K: ux0/app/PCSG00167/ 의 같은 파일에 덮어쓰기
   echo 게임 옵션 - 언어 설정 - 메뉴 언어를 "한국어/일본어 음성"으로 고르세요.

@@ -10,15 +10,16 @@ PS Vita 일본판 **DEAD OR ALIVE 5 PLUS(デッド オア アライブ 5 プラ�
   - 대전 연출(준비·파이트·그레이트·더블 K.O.·타임 업·승자 등)과 기술 판정 문구(카운터 스트라이크·크리티컬 스턴 등)
   - 칭호 화면, 로딩·저장 표시, 파워 블로 안내 띠, 스토리 뉴스 자막 띠
 - **타이틀 로고:** 원래 로고는 그대로 두고 아래에 작게 「데드 오어 얼라이브 5 플러스」를 넣었습니다.
-- **메뉴 언어:** 일본어판 '메뉴 언어'의 일본어 항목을 한국어로 바꿨습니다(음성은 일본어).
+- **메뉴 언어:** 일본어판 '메뉴 언어'의 일본어 항목을 한국어로 바꿨습니다(음성은 일본어). 본체 언어 때문에 게임이 영어로 잡혀도 메뉴·설명·대사가 한글로 나옵니다.
+- **1.01 업데이트:** 1.01에서 추가된 크로스 세이브·크로스 플레이 문구와 그림 글자, 카탈로그 항목도 한글화했습니다(1.00, 1.01 모두 지원).
 
-현재 배포판은 **v1.0 (2026-12-02)**입니다.
+현재 배포판은 **v1.1 (2026-12-02)**입니다.
 
 [패치 다운로드](https://github.com/snake759494/doa5-plus-vita-korean-patch/releases/latest) · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
 ![타이틀](docs/images/01_title.png)
 
-릴리즈에 첨부한 파일은 **DOA5Plus_Vita_KO_v1.0.zip** 하나입니다. 안에 게임 파일 7개에 각각 적용하는 xdelta 7개와 한 번에 적용하는 **한글패치_적용.bat**이 들어 있습니다.
+릴리즈에 첨부한 파일은 **DOA5Plus_Vita_KO_v1.1.zip** 하나입니다. 안에 게임 파일 8개(1.01 업데이트 파일 1개 포함)에 각각 적용하는 xdelta 8개와 한 번에 적용하는 **한글패치_적용.bat**이 들어 있습니다.
 
 저장소에는 제작 소스와 한국어 번역만 공개합니다. 다음 파일은 넣지 않았습니다.
 - 원본 게임과 패치를 적용한 게임 파일
@@ -32,21 +33,22 @@ GitHub가 자동으로 만드는 Source code ZIP/TAR는 저장소 소스를 압�
 
 『데드 오어 얼라이브 5 플러스』는 코에이테크모게임스(Team NINJA)가 2013년 3월 20일 일본에서 발매한 PS Vita용 3D 대전 격투 게임입니다. PS3·Xbox 360판 『DEAD OR ALIVE 5』를 휴대용으로 옮기면서, 터치 조작으로 싸우는 「터치 배틀」, 커맨드 연습을 돕는 「트레이닝 플러스」, PS3판과의 크로스 플레이를 더했습니다. 스토리 모드에서는 카스미·하야테·헬레나 등 시리즈 캐릭터의 이야기를 시점을 바꿔 가며 따라갑니다.
 
-이 패치는 **일본판 PCSG00167 (앱 버전 1.00)**에만 적용됩니다. 파일 이름보다 아래 표의 크기와 해시가 맞는지가 중요합니다.
+이 패치는 **일본판 PCSG00167 (앱 버전 1.00 또는 1.01 업데이트)**에 적용됩니다. 파일 이름보다 아래 표의 크기와 해시가 맞는지가 중요합니다.
 
 ## 적용할 원본
 
-`ux0:app/PCSG00167/` 아래의 **복호화된** `.lnk` 파일 7개가 대상입니다.
+`ux0:app/PCSG00167/` 아래의 **복호화된** `.lnk` 파일 7개가 대상입니다. 1.01 업데이트를 설치했다면 `ux0:patch/PCSG00167/`의 `patch_cross_play.lnk`도 복호화해 함께 패치합니다. 1.01은 위 7개 파일을 바꾸지 않으므로 7개는 1.00과 같은 원본을 씁니다.
 
 | 파일 | 원본 크기(B) | 원본 MD5 | 원본 SHA-256 | 결과 크기(B) | 결과 SHA-256 |
 | --- | --- | --- | --- | --- | --- |
 | `common.lnk` | 88,451,072 | `c7831a11d11a618b0d23005989263be1` | `a1671e88c1dd5ffd…` | 88,451,072 | `52bb56862df41425…` |
-| `message.lnk` | 7,770,112 | `ede2a6ad775b2c0a032824e542532087` | `ace6f132dadd0514…` | 7,737,344 | `4cff6f63c04eca9a…` |
-| `patch_02_catalog.lnk` | 2,727,936 | `c3a9eb9fa75f02d3119417d57fd95853` | `be91a909bf281983…` | 2,707,456 | `836a583348c563f0…` |
-| `patch_02_title_update.lnk` | 622,592 | `0f363645bd20319697f91764494aba1a` | `6ae34e3e9d8cd7fe…` | 624,640 | `bd7efff6b772434f…` |
+| `message.lnk` | 7,770,112 | `ede2a6ad775b2c0a032824e542532087` | `ace6f132dadd0514…` | 7,415,808 | `f35797a3dbe9948c…` |
+| `patch_02_catalog.lnk` | 2,727,936 | `c3a9eb9fa75f02d3119417d57fd95853` | `be91a909bf281983…` | 2,609,152 | `34bd9628874107c9…` |
+| `patch_02_title_update.lnk` | 622,592 | `0f363645bd20319697f91764494aba1a` | `6ae34e3e9d8cd7fe…` | 602,112 | `8d855266bcdc4427…` |
 | `rtm_common.lnk` | 6,490,112 | `1cdbd9488eb4cca0de49fa064257c7e5` | `6956bad0ec7c135f…` | 6,490,112 | `3c5999738f824aec…` |
 | `sprite_common.lnk` | 104,255,488 | `e1a1af99af9b7aae182a5af29dc89afd` | `a4c0a6642c7c3b8b…` | 104,255,488 | `aa68ae040b698ce7…` |
 | `sprite_ingame.lnk` | 25,772,032 | `f80e7a73bdcc7af04cf2e9212603a913` | `84b379fd581422f1…` | 25,772,032 | `6ea2b8eaa4988d8a…` |
+| `patch_cross_play.lnk` (1.01) | 15,278,080 | `2fa256c7fa66b0a9656ad25c3f7b3c40` | `692d1ebed7c7c95c…` | 15,278,080 | `e13134074126b277…` |
 
 전체 해시는 [release_manifest.json](release_manifest.json)에 있습니다. 원본 게임 파일은 사용자가 직접 준비해야 합니다.
 
@@ -68,30 +70,30 @@ Get-FileHash -Algorithm MD5 .\message.lnk
 ### 2. xdelta 적용
 
 **한 번에 적용 (Windows):**
-1. 릴리즈에서 `DOA5Plus_Vita_KO_v1.0.zip`을 받아 압축을 풉니다.
-2. 같은 폴더에 `xdelta3.exe`(또는 `xdelta.exe`)와 복호화된 원본 `.lnk` 7개를 넣습니다.
-3. `한글패치_적용.bat`을 실행합니다. 원본 MD5를 하나씩 확인한 뒤 `rePatch\PCSG00167\` 폴더에 패치된 7개 파일을 만듭니다. MD5가 다르거나 파일이 없으면 멈추고, 원본은 건드리지 않습니다.
+1. 릴리즈에서 `DOA5Plus_Vita_KO_v1.1.zip`을 받아 압축을 풉니다.
+2. 같은 폴더에 `xdelta3.exe`(또는 `xdelta.exe`)와 복호화된 원본 `.lnk` 7개를 넣습니다. 1.01이면 `patch_cross_play.lnk`도 넣습니다.
+3. `한글패치_적용.bat`을 실행합니다. 원본 MD5를 하나씩 확인한 뒤 `rePatch\PCSG00167\` 폴더에 패치된 7개(1.01이면 8개) 파일을 만듭니다. MD5가 다르거나 파일이 없으면 멈추고, 원본은 건드리지 않습니다.
 
 **파일별로 직접 적용:**
 
-1. 릴리즈에서 `DOA5Plus_Vita_KO_v1.0.zip`을 받아 압축을 풉니다.
+1. 릴리즈에서 `DOA5Plus_Vita_KO_v1.1.zip`을 받아 압축을 풉니다.
 2. xdelta UI의 **Apply Patch**에서 Patch = `message_KR.xdelta`, Source File = 원본 `message.lnk`, Output File = 새 이름(예: `message_new.lnk`)으로 적용합니다.
-3. 나머지 6개 파일도 같은 방법으로 적용합니다.
+3. 나머지 파일도 같은 방법으로 적용합니다.
 
 xdelta는 호환성을 위해 압축·2차 압축·파일 경로 헤더 없이 만들었습니다. xdelta 자체는 [공식 프로젝트](https://github.com/jmacd/xdelta)를 참고하세요.
 
 명령줄로는 다음과 같이 합니다.
 
 ```powershell
-foreach ($f in 'common','message','patch_02_catalog','patch_02_title_update','rtm_common','sprite_common','sprite_ingame') {
+foreach ($f in 'common','message','patch_02_catalog','patch_02_title_update','rtm_common','sprite_common','sprite_ingame','patch_cross_play') {
   .\xdelta3.exe -d -s ".\$f.lnk" ".\${f}_KR.xdelta" ".\out\$f.lnk"
 }
 ```
 
 ### 3. 게임에 넣기
 
-- **Vita3K:** 만들어진 7개 파일로 `ux0/app/PCSG00167/`의 같은 이름 파일을 덮어씁니다(원본은 따로 보관).
-- **실기:** rePatch 플러그인을 설치하고, 7개 파일을 `ux0:rePatch/PCSG00167/`에 넣습니다.
+- **Vita3K:** 만들어진 파일로 `ux0/app/PCSG00167/`의 같은 이름 파일을 덮어씁니다(원본은 따로 보관). 1.01 업데이트를 설치하면 `patch_cross_play.lnk`도 이 폴더에 있습니다.
+- **실기:** rePatch 플러그인을 설치하고, 만들어진 파일(1.00은 7개, 1.01은 8개)을 `ux0:rePatch/PCSG00167/`에 넣습니다. 1.01을 나중에 설치했다면 패치를 다시 만들 필요 없이 `patch_cross_play.lnk`만 추가하면 됩니다.
 
 ### 4. 언어 설정
 
@@ -111,7 +113,7 @@ foreach ($f in 'common','message','patch_02_catalog','patch_02_title_update','rt
 
 ## 한글화 범위
 
-- **게임 문자열(`message.lnk`, `patch_02_*.lnk`):** 일본어 문자열 7,292개 전체와 영어로만 된 문자열 677개
+- **게임 문자열(`message.lnk`, `patch_02_*.lnk`, 1.01 `patch_cross_play.lnk`):** 일본어 문자열 7,292개 전체와 영어로만 된 문자열 677개
 - **글꼴(`common.lnk`):** 게임 글꼴 4종에 한글 2,350자
 - **그림 글자(`sprite_common.lnk`, `sprite_ingame.lnk`, `rtm_common.lnk`, `common.lnk`, `patch_02_catalog.lnk`):** 위 목록 참고
 - **원문 유지:** 음성, 3D 배경 속 소품 글씨, 브랜드 로고(TECMO·Team NINJA·PlayStation 등), 'K.O.' 표기, 메인 메뉴 엠블럼의 'DEAD OR ALIVE 5' 로고, 온라인 국가 코드(PRI·AZE 등 3글자), 영어·프랑스어 등 다른 메뉴 언어
@@ -122,5 +124,7 @@ foreach ($f in 'common','message','patch_02_catalog','patch_02_title_update','rt
 - Vita3K에서 치트(입력 주입)로 직접 조작하며 다음을 확인했습니다.
   - 타이틀, 메인 메뉴와 하위 메뉴, 옵션 전체, 칭호, 콤보 챌린지, 커맨드 리스트
   - 아케이드·서바이벌·타임 어택 대전(HUD·판정 문구·결과·랭킹), 스토리 1장(동영상 자막·대전)
+- 1.01 업데이트 위에서 타이틀·메인 메뉴·옵션(새 항목 '크로스 세이브')을 확인했습니다. 본체 언어를 영어로 바꾼 상태에서도 메인 메뉴·하위 메뉴가 한글로 나오는 것을 확인했습니다.
+- 게임이 영어로 잡힌 경우 커맨드 리스트·콤보 챌린지의 일부 기술명(로마자 표기)은 영어로 남습니다. 메뉴 언어를 '한국어/일본어 음성'으로 고르면 모두 한글입니다.
 - 스토리 2장 이후와 온라인 대전은 화면으로 확인하지 못했습니다(문자열은 모두 번역되어 있습니다).
 - 실기 Vita에서는 확인하지 못했습니다. 문제가 있으면 이슈로 알려 주세요.

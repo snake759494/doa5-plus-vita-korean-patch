@@ -32,6 +32,15 @@ for o in allj:
     if k is not None:
         jp2ko[o['jp']] = k
 print('translations', len(jp2ko), '/', len(allj))
+import en2ko as _e2k
+en2ko, ENS = _e2k.build(jp2ko.get)
+en2ko.update(json.load(open(os.path.join(W, 'text', 'en_fix.json'), encoding='utf-8')))
+ENV = set()
+for _fn, _l in ENS.items():
+    _e = read_lnk(os.path.join(SRC, _fn + '.lnk'))[1]
+    for _i in _l: ENV.update(s for c in parse_lang(_e[_i]) for sp in c for s in sp if s)
+ENV |= set(en2ko)
+print('en2ko', len(en2ko))
 
 IMG = json.load(open(os.path.join(W, 'tex', 'images.json'), encoding='utf-8'))
 INGAME = {50, 63, 97, 135, 181}
@@ -57,7 +66,7 @@ def _prepare_images():
     items = []
     for key, text in IMG.items():
         pre, i, k = key.split('_'); i = int(i); k = int(k)
-        f = {'pc': 'patch_02_catalog', 'sc': 'sprite_common', 'si': 'sprite_ingame', 'coX': 'common', 'rtX': 'rtm_common'}[pre]
+        f = {'pc': 'patch_02_catalog', 'sc': 'sprite_common', 'si': 'sprite_ingame', 'coX': 'common', 'rtX': 'rtm_common', 'pcp': 'patch_cross_play'}[pre]
         if f not in cache:
             cache[f] = read_lnk(os.path.join(SRC, f + '.lnk'))[1]
         ents = cache[f]
@@ -146,6 +155,16 @@ for fn in ('message', 'patch_02_title_update', 'patch_02_catalog'):
                 nc.append(ns)
             new.append(nc)
         ents[i] = build_lang(ents[i], new)
+    # English language blocks -> Korean too (game uses them when the language resolves to English)
+    jset = {i for f, i in jfiles if f == fn}; nen = 0
+    for i, x in enumerate(ents):
+        if x[:4] != b'LANG' or i in jset: continue
+        cats = parse_lang(x)
+        flat = [s for c in cats for sp in c for s in sp if s]
+        if not flat: continue
+        if i not in ENS[fn] and sum(s in ENV for s in flat) / len(flat) < 0.95: continue
+        ents[i] = build_lang(x, [[[en2ko.get(s, s) if s else s for s in sp] for sp in c] for c in cats]); nen += 1
+    print(' en blocks', fn, nen)
     apply_images(fn, ents)
     write_lnk(os.path.join(OUT, fn + '.lnk'), hdr, ents)
     print('wrote', fn)
@@ -153,7 +172,34 @@ for fn in ('sprite_common', 'sprite_ingame', 'rtm_common'):
     hdr, ents = read_lnk(os.path.join(SRC, fn + '.lnk'))
     apply_images(fn, ents)
     write_lnk(os.path.join(OUT, fn + '.lnk'), hdr, ents)
-print('untranslated JP strings:', len(missing))
+# v1.01 update file (patch_cross_play.lnk): new cross-play/catalog strings + images
+if os.path.exists(os.path.join(SRC, 'patch_cross_play.lnk')):
+    from en2ko import isen
+    p101 = json.load(open(os.path.join(W, 'text', 'p101.json'), encoding='utf-8'))
+    hdr, ents = read_lnk(os.path.join(SRC, 'patch_cross_play.lnk'))
+    flat = lambda x: [t for c in parse_lang(x) for sp in c for t in sp]
+    shape = lambda x: [[len(sp) for sp in c] for c in parse_lang(x)]
+    L = [i for i, x in enumerate(ents) if x[:4] == b'LANG']
+    import en2ko as _E
+    PN = _E.names('patch_cross_play')
+    isenname = lambda k: re.match(r'^/D.._[A-Z]1', PN[k])
+    JL = [j for j in L if re.search('[぀-ヿ]', ''.join(t for t in flat(ents[j]) if t)) and not isenname(j)]
+    for j in JL:
+        fj = flat(ents[j])
+        kos = []
+        for t in fj:
+            k = p101.get(t, jp2ko.get(t)) if t else t
+            if t and k is None and re.search('[぀-ヿ一-鿿]', t): missing.add(t)
+            kos.append(t if k is None else k)
+        used.update(''.join(t for t in kos if t))
+        tgt = [j] + [k for k in L if k != j and shape(ents[k]) == shape(ents[j]) and isenname(k)]
+        for k in tgt:
+            it = iter(kos); cats = parse_lang(ents[k])
+            ents[k] = build_lang(ents[k], [[[next(it) for _ in sp] for sp in c] for c in cats])
+        print(' p101 block', j, '->', tgt)
+    apply_images('patch_cross_play', ents)
+    write_lnk(os.path.join(OUT, 'patch_cross_play.lnk'), hdr, ents)
+print('untranslated JP strings:', len(missing), sorted(missing)[:10])
 
 # fonts
 chars = sorted(set(ks_hangul()) | {c for c in used if 0xAC00 <= ord(c) <= 0xD7A3 or 0x3131 <= ord(c) <= 0x318E})
