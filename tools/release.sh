@@ -8,5 +8,5 @@ for f in "$R"/work/build/PCSG00167/*.lnk; do
   b=$(basename "$f")
   xdelta3 -e -f -0 -S none -A -s "$R/orig/$b" "$f" "$D/xdelta/${b%.lnk}_KR.xdelta"
 done
-cd "$D/xdelta" && python -c "import zipfile,glob,sys; z=zipfile.ZipFile('../DOA5Plus_Vita_KO_$V.zip','w',zipfile.ZIP_STORED); [z.write(f) for f in sorted(glob.glob('*.xdelta'))]; z.close()"
+cd "$D/xdelta" && python -c "import zipfile,glob,sys; z=zipfile.ZipFile('../DOA5Plus_Vita_KO_$V.zip','w',zipfile.ZIP_STORED); [z.write(f) for f in sorted(glob.glob('*.xdelta'))]; z.write('/tools/한글패치_적용.bat','한글패치_적용.bat'); z.close()"
 ls -la "$D"

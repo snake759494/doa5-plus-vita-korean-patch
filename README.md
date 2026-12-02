@@ -18,7 +18,7 @@ PS Vita 일본판 **DEAD OR ALIVE 5 PLUS(デッド オア アライブ 5 プラ�
 
 ![타이틀](docs/images/01_title.png)
 
-릴리즈에 첨부한 파일은 **DOA5Plus_Vita_KO_v1.0.zip** 하나입니다. 안에 게임 파일 7개에 각각 적용하는 xdelta 7개가 들어 있습니다.
+릴리즈에 첨부한 파일은 **DOA5Plus_Vita_KO_v1.0.zip** 하나입니다. 안에 게임 파일 7개에 각각 적용하는 xdelta 7개와 한 번에 적용하는 **한글패치_적용.bat**이 들어 있습니다.
 
 저장소에는 제작 소스와 한국어 번역만 공개합니다. 다음 파일은 넣지 않았습니다.
 - 원본 게임과 패치를 적용한 게임 파일
@@ -66,6 +66,13 @@ Get-FileHash -Algorithm MD5 .\message.lnk
 다르면 적용을 중단하세요.
 
 ### 2. xdelta 적용
+
+**한 번에 적용 (Windows):**
+1. 릴리즈에서 `DOA5Plus_Vita_KO_v1.0.zip`을 받아 압축을 풉니다.
+2. 같은 폴더에 `xdelta3.exe`(또는 `xdelta.exe`)와 복호화된 원본 `.lnk` 7개를 넣습니다.
+3. `한글패치_적용.bat`을 실행합니다. 원본 MD5를 하나씩 확인한 뒤 `rePatch\PCSG00167\` 폴더에 패치된 7개 파일을 만듭니다. MD5가 다르거나 파일이 없으면 멈추고, 원본은 건드리지 않습니다.
+
+**파일별로 직접 적용:**
 
 1. 릴리즈에서 `DOA5Plus_Vita_KO_v1.0.zip`을 받아 압축을 풉니다.
 2. xdelta UI의 **Apply Patch**에서 Patch = `message_KR.xdelta`, Source File = 원본 `message.lnk`, Output File = 새 이름(예: `message_new.lnk`)으로 적용합니다.

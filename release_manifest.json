@@ -3,8 +3,8 @@
  "date": "2026-12-02",
  "game": "DEAD OR ALIVE 5 PLUS (Japan) / PCSG00167 / PS Vita (app 1.00)",
  "asset": "DOA5Plus_Vita_KO_v1.0.zip",
- "asset_size": 6278106,
- "asset_sha256": "9917019d3a5ec2ace5a1483bd6ee68d95a92783d1eb27ec3af150b48e289028d",
+ "asset_size": 6280391,
+ "asset_sha256": "24cd89aef25f44e67148d2e110ca6fb558eb62bf4df2456660860ce0ddc619f4",
  "xdelta_options": "xdelta3 -e -0 -S none -A (no compression, no secondary compression, no application header)",
  "files": [
   {
@@ -77,5 +77,6 @@
    "output_size": 25772032,
    "output_sha256": "6ea2b8eaa4988d8a4190667e50de4b4bc13cd0eded6ba1c773e00ee35d08dce4"
   }
- ]
+ ],
+ "asset_contents": "7 xdelta files + 한글패치_적용.bat (tools/한글패치_적용.bat)"
 }
