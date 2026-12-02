@@ -1,0 +1,81 @@
+{
+ "version": "v1.0",
+ "date": "2026-12-02",
+ "game": "DEAD OR ALIVE 5 PLUS (Japan) / PCSG00167 / PS Vita (app 1.00)",
+ "asset": "DOA5Plus_Vita_KO_v1.0.zip",
+ "asset_size": 6278106,
+ "asset_sha256": "9917019d3a5ec2ace5a1483bd6ee68d95a92783d1eb27ec3af150b48e289028d",
+ "xdelta_options": "xdelta3 -e -0 -S none -A (no compression, no secondary compression, no application header)",
+ "files": [
+  {
+   "name": "common.lnk",
+   "xdelta": "common_KR.xdelta",
+   "source_size": 88451072,
+   "source_md5": "c7831a11d11a618b0d23005989263be1",
+   "source_sha256": "a1671e88c1dd5ffdd9bcaa615489c2b336a58a363b8413a2c80ce377efd57ed6",
+   "xdelta_sha256": "03ee90a8077b1eabe4dd3154f57dc1de8bbd4eeb5ca1b36b7715e1daacf962ea",
+   "output_size": 88451072,
+   "output_sha256": "52bb56862df41425e862b47b337308448f147943480ad0f8341604b8a77f755c"
+  },
+  {
+   "name": "message.lnk",
+   "xdelta": "message_KR.xdelta",
+   "source_size": 7770112,
+   "source_md5": "ede2a6ad775b2c0a032824e542532087",
+   "source_sha256": "ace6f132dadd0514de451d5fd9e6aedf11c77511e93523a9736d4dfe7a7d1847",
+   "xdelta_sha256": "44f67ac9336e8d0d6b9540203d7e1fec916c92ea01f8edad992440f03a2a481a",
+   "output_size": 7737344,
+   "output_sha256": "4cff6f63c04eca9abace4beb4e1e8ec66d6acaacd9300ae7ec0a48672b3694fe"
+  },
+  {
+   "name": "patch_02_catalog.lnk",
+   "xdelta": "patch_02_catalog_KR.xdelta",
+   "source_size": 2727936,
+   "source_md5": "c3a9eb9fa75f02d3119417d57fd95853",
+   "source_sha256": "be91a909bf281983233a80029755c1130ce335f96226f7e1c1d7aab48a5a41c9",
+   "xdelta_sha256": "e1e4efabf7c9db98f98a12b3e98989e45c8872799cb551bd19278f8190a4b799",
+   "output_size": 2707456,
+   "output_sha256": "836a583348c563f0db94a607f12d0c9f5717fa709aee81618149602033bed9e3"
+  },
+  {
+   "name": "patch_02_title_update.lnk",
+   "xdelta": "patch_02_title_update_KR.xdelta",
+   "source_size": 622592,
+   "source_md5": "0f363645bd20319697f91764494aba1a",
+   "source_sha256": "6ae34e3e9d8cd7fe152a660def1b8ae0ba5ca591b87cf096127b726ceabb93ca",
+   "xdelta_sha256": "cba04563b6b801d8edb2bd98086f4856237f50f21c0def42d918afaaa25dc71d",
+   "output_size": 624640,
+   "output_sha256": "bd7efff6b772434f16476844a19180bae8e3af50fc91b7e3ec0338ee734549f3"
+  },
+  {
+   "name": "rtm_common.lnk",
+   "xdelta": "rtm_common_KR.xdelta",
+   "source_size": 6490112,
+   "source_md5": "1cdbd9488eb4cca0de49fa064257c7e5",
+   "source_sha256": "6956bad0ec7c135f46838faacc6517025fd426990608189b49c82a19d73a70e0",
+   "xdelta_sha256": "7e11847dbc4bcddd8723e1c82740d8af2db85f4d4ddc289a437c46c1abab98f6",
+   "output_size": 6490112,
+   "output_sha256": "3c5999738f824aec27df246c0a9650b12569c59a659525f07a63724dd54f3738"
+  },
+  {
+   "name": "sprite_common.lnk",
+   "xdelta": "sprite_common_KR.xdelta",
+   "source_size": 104255488,
+   "source_md5": "e1a1af99af9b7aae182a5af29dc89afd",
+   "source_sha256": "a4c0a6642c7c3b8bbac1f08c10b8359e37c1473d2b03236b153164f641719c17",
+   "xdelta_sha256": "3d42376a03cf50e8e712607524ede053651c8631b1515df2c90420a77a66f44f",
+   "output_size": 104255488,
+   "output_sha256": "aa68ae040b698ce7dafb7f91f5bfb116ed72ab268b362ad03d86cf9b849c553a"
+  },
+  {
+   "name": "sprite_ingame.lnk",
+   "xdelta": "sprite_ingame_KR.xdelta",
+   "source_size": 25772032,
+   "source_md5": "f80e7a73bdcc7af04cf2e9212603a913",
+   "source_sha256": "84b379fd581422f10e71ee6a06ede59b6e2aeddf195de58527e32ec906f71509",
+   "xdelta_sha256": "0e42cbe2b89adddb7fe891b7f1050117464ac88b9e4b6e6f5a32ae74d265cf57",
+   "output_size": 25772032,
+   "output_sha256": "6ea2b8eaa4988d8a4190667e50de4b4bc13cd0eded6ba1c773e00ee35d08dce4"
+  }
+ ]
+}
