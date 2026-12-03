@@ -101,23 +101,38 @@ def build_lang(orig, cats):
 
 
 def build_strpack_fixed(orig, strings):
-    """Like build_strpack but keep every string at its original offset when the new one fits
-    (some game data references these strings by byte offset); others are appended at the end."""
+    """Keep every string at its original offset when the new one fits (some game data references
+    these strings by byte offset). Strings that do not fit leave the head of the Korean in their old
+    slot and go into the free space left in other slots, so the block does not grow (the game
+    loads these files into buffers sized for the original; growing them hangs story loading)."""
     offs, lens = children(orig)
     out = bytearray(orig[:max(o + l for o, l in zip(offs, lens))])
     end = a16(len(out)); out += b'\0' * (end - len(out))
-    nos = []; nls = []
-    for o, l, s in zip(offs, lens, strings):
+    nos = [None] * len(offs); nls = [0] * len(offs); gaps = {}; over = []
+    for i, (o, l, s) in enumerate(zip(offs, lens, strings)):
         if s is None or not l:
-            nos.append(o); nls.append(l); continue
-        k = (s + '\0').encode('utf-16le')
+            nos[i] = o; nls[i] = l; continue
+        k = (s + '\0').encode('utf-16le'); nls[i] = len(k)
         if len(k) <= a16(l):
-            out[o:o + a16(l)] = k + b'\0' * (a16(l) - len(k)); nos.append(o)
+            out[o:o + a16(l)] = k + b'\0' * (a16(l) - len(k)); nos[i] = o
+            g0 = o + a16(len(k)); g1 = o + a16(l)
+            if g1 > g0: gaps[g0] = g1
         else:  # old slot may still be read by offset: put the head of the Korean that fits there
             cap = a16(l) - 2; head = k[:cap - cap % 2]
             out[o:o + a16(l)] = head + b'\0' * (a16(l) - len(head))
-            nos.append(len(out)); out += k + b'\0' * (a16(len(k)) - len(k))
-        nls.append(len(k))
+            over.append((i, k))
+    # a gap is only free if no other string index points into it (shared slots)
+    used = sorted(set(o for o, l in zip(offs, lens) if l))
+    gl = sorted([g0, g1] for g0, g1 in gaps.items() if not any(g0 <= u < g1 for u in used))
+    for i, k in sorted(over, key=lambda t: -len(t[1])):
+        need = a16(len(k)); best = None
+        for g in gl:
+            if g[1] - g[0] >= need and (best is None or g[1] - g[0] < best[1] - best[0]): best = g
+        if best is not None:
+            o = best[0]; best[0] += need
+        else:
+            o = len(out); out += b'\0' * need
+        out[o:o + len(k)] = k; nos[i] = o
     n = len(offs); ot, lt = struct.unpack_from('<II', orig, 0x20)
     struct.pack_into('<%dI' % n, out, ot, *nos)
     struct.pack_into('<%dI' % n, out, lt, *nls)
@@ -131,5 +146,109 @@ def build_lang_fixed(orig, cats):
     for (o, l), cat in zip(zip(offs, lens), cats):
         c = orig[o:o + l]
         co, cl = children(c)
-        newc.append(rebuild_container(c, [build_strpack_fixed(c[a:a + b_], s) for (a, b_), s in zip(zip(co, cl), cat)]))
+        newc.append(rebuild_container(c, [build_strpack_best(c[a:a + b_], s) for (a, b_), s in zip(zip(co, cl), cat)]))
     return rebuild_container(orig, newc)
+
+
+def build_strpack_pinned(orig, strings, must=None):
+    """Compact layout that keeps a string at its original offset whenever the write cursor has not
+    passed it and it fits its slot; otherwise packs it at the cursor."""
+    offs, lens = children(orig)
+    order = sorted(range(len(offs)), key=lambda i: offs[i])
+    nz = [offs[i] for i in order if lens[i]]
+    start = min(nz) if nz else a16(len(orig))
+    out = bytearray(orig[:start]); c = start
+    nos = list(offs); nls = list(lens); seen = {}
+    for i in order:
+        o, l, s = offs[i], lens[i], strings[i]
+        if not l:
+            continue
+        if s is None:
+            k = orig[o:o + l]
+        else:
+            k = (s + '\0').encode('utf-16le')
+        key = (o, k)
+        if key in seen:  # shared slot
+            nos[i] = seen[key]; nls[i] = len(k); continue
+        if c <= o and len(k) <= a16(l) and (must is None or i in must):
+            p = o
+        else:
+            p = c
+        if len(out) < p + a16(len(k)):
+            out += b'\0' * (p + a16(len(k)) - len(out))
+        out[p:p + len(k)] = k
+        c = max(c, p + a16(len(k)))
+        nos[i] = p; nls[i] = len(k); seen[key] = p
+    out = out[:c]
+    n = len(offs); ot, lt = struct.unpack_from('<II', orig, 0x20)
+    struct.pack_into('<%dI' % n, out, ot, *nos)
+    struct.pack_into('<%dI' % n, out, lt, *nls)
+    struct.pack_into('<I', out, 0x10, len(out))
+    return bytes(out)
+
+
+STATS = {'fixed': 0, 'pinned': 0, 'compact': 0}
+
+
+def build_strpack_reserved(orig, strings, must):
+    """Keep the `must` strings at their original offsets and pack all others tightly around them."""
+    offs, lens = children(orig)
+    nz = [offs[i] for i in range(len(offs)) if lens[i]]
+    start = min(nz) if nz else a16(len(orig))
+    enc = lambda i: orig[offs[i]:offs[i] + lens[i]] if strings[i] is None else (strings[i] + '\0').encode('utf-16le')
+    res = sorted((offs[i], offs[i] + a16(len(enc(i)))) for i in must if lens[i])
+    for i in must:
+        assert len(enc(i)) <= a16(lens[i]), ('pinned string does not fit', i)
+    out = bytearray(orig[:start]); nos = list(offs); nls = list(lens); c = start; seen = {}
+    def put(p, k):
+        nonlocal out
+        if len(out) < p + a16(len(k)): out += bytes(p + a16(len(k)) - len(out))
+        out[p:p + len(k)] = k
+    for i in must:
+        if lens[i]: k = enc(i); put(offs[i], k); nos[i] = offs[i]; nls[i] = len(k)
+    free = []; c0 = start
+    for a, b in res:
+        if a > c0: free.append([c0, a])
+        c0 = max(c0, b)
+    free.append([c0, 1 << 40])
+    rest = [i for i in range(len(offs)) if i not in must and lens[i]]
+    for i in sorted(rest, key=lambda i: (-len(enc(i)), offs[i])):
+        k = enc(i); key = (offs[i], k)
+        if key in seen: nos[i] = seen[key]; nls[i] = len(k); continue
+        need = a16(len(k))
+        f = next(f for f in free if f[1] - f[0] >= need)
+        p_ = f[0]; f[0] += need
+        put(p_, k); nos[i] = p_; nls[i] = len(k); seen[key] = p_
+    c = max([f[0] for f in free[-1:]] + [b for a, b in res])
+    out = out[:max(c, max((b for a, b in res), default=0))]
+    n = len(offs); ot, lt = struct.unpack_from('<II', orig, 0x20)
+    struct.pack_into('<%dI' % n, out, ot, *nos)
+    struct.pack_into('<%dI' % n, out, lt, *nls)
+    struct.pack_into('<I', out, 0x10, len(out))
+    return bytes(out)
+
+
+COMPACT_ONLY = False  # set by caller: plain packed layout (as v1.1)
+MUST = None  # set by caller: indices that must stay at their original offsets
+
+
+def build_strpack_best(orig, strings):
+    if MUST is not None:
+        r = build_strpack_reserved(orig, strings, MUST)
+        offs = children(orig)[0]; no = children(r)[0]
+        bad = [i for i in MUST if no[i] != offs[i]]
+        assert not bad, ('pinned strings moved', bad)
+        STATS['must'] = STATS.get('must', 0) + 1
+        return r
+    """Never grow a string pack beyond its original size (the game hangs after a story fight when
+    message files grow), while keeping as many original string offsets as possible."""
+    if COMPACT_ONLY:
+        STATS['compact'] += 1
+        return build_strpack(orig, strings)
+    for name, f in (('pinned', build_strpack_pinned), ('fixed', build_strpack_fixed), ('compact', build_strpack)):
+        r = f(orig, strings)
+        if len(r) <= len(orig) or name == 'compact':
+            STATS[name] += 1
+            if len(r) > len(orig):
+                STATS.setdefault('grown', []).append(len(r) - len(orig))
+            return r

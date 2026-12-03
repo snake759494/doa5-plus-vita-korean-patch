@@ -13,13 +13,13 @@ PS Vita 일본판 **DEAD OR ALIVE 5 PLUS(デッド オア アライブ 5 プラ�
 - **메뉴 언어:** 일본어판 '메뉴 언어'의 일본어 항목을 한국어로 바꿨습니다(음성은 일본어). 본체 언어 때문에 게임이 영어로 잡혀도 메뉴·설명·대사가 한글로 나옵니다.
 - **1.01 업데이트:** 1.01에서 추가된 크로스 세이브·크로스 플레이 문구와 그림 글자, 카탈로그 항목도 한글화했습니다(1.00, 1.01 모두 지원).
 
-현재 배포판은 **v1.2.1 (2026-12-03)**입니다.
+현재 배포판은 **v1.2.2 (2026-12-03)**입니다.
 
 [패치 다운로드](https://github.com/snake759494/doa5-plus-vita-korean-patch/releases/latest) · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
 ![타이틀](docs/images/01_title.png)
 
-릴리즈에 첨부한 파일은 **DOA5Plus_Vita_KO_v1.2.1.zip** 하나입니다. 안에 게임 파일 8개(1.01 업데이트 파일 1개 포함)에 각각 적용하는 xdelta 8개와 한 번에 적용하는 **한글패치_적용.bat**이 들어 있습니다.
+릴리즈에 첨부한 파일은 **DOA5Plus_Vita_KO_v1.2.2.zip** 하나입니다. 안에 게임 파일 8개(1.01 업데이트 파일 1개 포함)에 각각 적용하는 xdelta 8개와 한 번에 적용하는 **한글패치_적용.bat**이 들어 있습니다.
 
 저장소에는 제작 소스와 한국어 번역만 공개합니다. 다음 파일은 넣지 않았습니다.
 - 원본 게임과 패치를 적용한 게임 파일
@@ -70,13 +70,13 @@ Get-FileHash -Algorithm MD5 .\message.lnk
 ### 2. xdelta 적용
 
 **한 번에 적용 (Windows):**
-1. 릴리즈에서 `DOA5Plus_Vita_KO_v1.2.1.zip`을 받아 압축을 풉니다.
+1. 릴리즈에서 `DOA5Plus_Vita_KO_v1.2.2.zip`을 받아 압축을 풉니다.
 2. 같은 폴더에 `xdelta3.exe`(또는 `xdelta.exe`)와 복호화된 원본 `.lnk` 7개를 넣습니다. 1.01이면 `patch_cross_play.lnk`도 넣습니다.
 3. `한글패치_적용.bat`을 실행합니다. 원본 MD5를 하나씩 확인한 뒤 `rePatch\PCSG00167\` 폴더에 패치된 7개(1.01이면 8개) 파일을 만듭니다. MD5가 다르거나 파일이 없으면 멈추고, 원본은 건드리지 않습니다.
 
 **파일별로 직접 적용:**
 
-1. 릴리즈에서 `DOA5Plus_Vita_KO_v1.2.1.zip`을 받아 압축을 풉니다.
+1. 릴리즈에서 `DOA5Plus_Vita_KO_v1.2.2.zip`을 받아 압축을 풉니다.
 2. xdelta UI의 **Apply Patch**에서 Patch = `message_KR.xdelta`, Source File = 원본 `message.lnk`, Output File = 새 이름(예: `message_new.lnk`)으로 적용합니다.
 3. 나머지 파일도 같은 방법으로 적용합니다.
 

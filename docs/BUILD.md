@@ -15,7 +15,7 @@
 ```powershell
 python tools/extract.py      # work/all.json (번호→일본어 원문) 생성, 8,055개
 python tools/build.py        # work/build/PCSG00167/*.lnk 생성, "untranslated JP strings: 0"
-bash tools/release.sh v1.2.1   # work/dist/xdelta/*.xdelta, work/dist/DOA5Plus_Vita_KO_v1.2.1.zip (bat 포함)
+bash tools/release.sh v1.2.2   # work/dist/xdelta/*.xdelta, work/dist/DOA5Plus_Vita_KO_v1.2.2.zip (bat 포함)
 ```
 
 결과 `.lnk` 8개는 README 표의 결과 SHA-256과 같아야 합니다(같은 파이썬·Pillow 버전 기준).

@@ -132,9 +132,14 @@ def apply_images(fn, ents):
     print(' images', fn, n)
 
 
+import lang as _L
+# story speaker names (index 158-181 of the story strings) are referenced by byte offset from scene data
+NAMEPIN = {(f, i): set(range(158, 182)) for f, l in (('message', (0, 89, 95, 704, 720, 940, 1287)),
+           ('patch_02_title_update', (3, 8, 9, 10, 20, 23, 33))) for i in l}
 jfiles = json.load(open(os.path.join(W, 'text', 'jfiles.json')))
 missing = set(); used = set()
 for fn in ('message', 'patch_02_title_update', 'patch_02_catalog'):
+    _L.COMPACT_ONLY = fn == 'patch_02_catalog'  # keeps it below the original size
     hdr, ents = read_lnk(os.path.join(SRC, fn + '.lnk'))
     for f, i in jfiles:
         if f != fn:
@@ -154,7 +159,9 @@ for fn in ('message', 'patch_02_title_update', 'patch_02_catalog'):
                         ns.append(s)
                 nc.append(ns)
             new.append(nc)
+        _L.MUST = NAMEPIN.get((fn, i))
         ents[i] = build_lang(ents[i], new)
+        _L.MUST = None
     # English language blocks -> Korean too (game uses them when the language resolves to English)
     jset = {i for f, i in jfiles if f == fn}; nen = 0
     for i, x in enumerate(ents):
@@ -163,7 +170,9 @@ for fn in ('message', 'patch_02_title_update', 'patch_02_catalog'):
         flat = [s for c in cats for sp in c for s in sp if s]
         if not flat: continue
         if i not in ENS[fn] and sum(s in ENV for s in flat) / len(flat) < 0.95: continue
+        _L.MUST = NAMEPIN.get((fn, i))
         ents[i] = build_lang(x, [[[en2ko.get(s, s) if s else s for s in sp] for sp in c] for c in cats]); nen += 1
+        _L.MUST = None
     print(' en blocks', fn, nen)
     apply_images(fn, ents)
     write_lnk(os.path.join(OUT, fn + '.lnk'), hdr, ents)
@@ -172,6 +181,7 @@ for fn in ('sprite_common', 'sprite_ingame', 'rtm_common'):
     hdr, ents = read_lnk(os.path.join(SRC, fn + '.lnk'))
     apply_images(fn, ents)
     write_lnk(os.path.join(OUT, fn + '.lnk'), hdr, ents)
+_L.COMPACT_ONLY = False
 # v1.01 update file (patch_cross_play.lnk): new cross-play/catalog strings + images
 if os.path.exists(os.path.join(SRC, 'patch_cross_play.lnk')):
     from en2ko import isen
