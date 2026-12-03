@@ -1,10 +1,10 @@
 {
- "version": "v1.2.3",
+ "version": "v1.2.4",
  "date": "2026-12-03",
  "game": "DEAD OR ALIVE 5 PLUS (Japan) / PCSG00167 / PS Vita (app 1.00, 1.01)",
- "asset": "DOA5Plus_Vita_KO_v1.2.3.zip",
- "asset_size": 7069780,
- "asset_sha256": "7f9539f239401ee1040042ca24889e8761a6641652645a66c291f7893a5ab293",
+ "asset": "DOA5Plus_Vita_KO_v1.2.4.zip",
+ "asset_size": 7069778,
+ "asset_sha256": "6ef58d578e2cb6b0ed079f4ec93aa5fc92c21f8ec5f70f2ca45022fd0d1acf18",
  "xdelta_options": "xdelta3 -e -0 -S none -A (no compression, no secondary compression, no application header)",
  "files": [
   {
@@ -23,9 +23,9 @@
    "source_size": 7770112,
    "source_md5": "ede2a6ad775b2c0a032824e542532087",
    "source_sha256": "ace6f132dadd0514de451d5fd9e6aedf11c77511e93523a9736d4dfe7a7d1847",
-   "xdelta_sha256": "af63ea7fef43b7c7edeafbdb5232796d7a9530f0e094820418ea7f87b9352678",
+   "xdelta_sha256": "ce034d94a083e3950c3d1915e84bdf78c0fad48b43aa6538a70715374268abd7",
    "output_size": 7755776,
-   "output_sha256": "7aa33486b2f5dc5aaf6e03778c3382e2190f70e380f3f9639e3a28c7b8e08dca"
+   "output_sha256": "22cd1e04c8d6d45f6c869767d68b168564503d03992a49beb23cb4fa19939c0f"
   },
   {
    "name": "patch_02_catalog.lnk",
@@ -33,9 +33,9 @@
    "source_size": 2727936,
    "source_md5": "c3a9eb9fa75f02d3119417d57fd95853",
    "source_sha256": "be91a909bf281983233a80029755c1130ce335f96226f7e1c1d7aab48a5a41c9",
-   "xdelta_sha256": "e3f8ca1cdf1271506de407622f310dc2455a5029e90a62ade98308c16adb58dd",
+   "xdelta_sha256": "edb86e8b8cb90844ed2b2cfe565e7700947338388107f0c0ae423325addbfcd7",
    "output_size": 2605056,
-   "output_sha256": "7744b89271cf04440de203a45f9f628a222a8542d5192b9266f6bff315ec1ed7"
+   "output_sha256": "903ce10cd0e07dd2892f6fa0d30e652b2ca818836f709724e0d16887dcd1fb6e"
   },
   {
    "name": "patch_02_title_update.lnk",
