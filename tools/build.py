@@ -220,4 +220,10 @@ for tn, (tx, ttf) in FONTS.items():
     print('font', tn, 'added', n)
 apply_images('common', ents)
 write_lnk(os.path.join(OUT, 'common.lnk'), hdr, ents)
+print("strpack layout", _L.STATS)
+for g, t in _L.GROWN: print("TOO BIG", g, t)
+for fn in ('message', 'patch_02_title_update', 'patch_02_catalog', 'patch_cross_play', 'common', 'sprite_common', 'sprite_ingame', 'rtm_common'):
+    a, b = (read_lnk(os.path.join(d, fn + '.lnk'))[1] for d in (SRC, OUT))
+    bad = [i for i, (x, y) in enumerate(zip(a, b)) if len(y) > len(x)]
+    assert not bad, ('entries larger than the original', fn, bad)
 print('done')

@@ -232,7 +232,28 @@ COMPACT_ONLY = False  # set by caller: plain packed layout (as v1.1)
 MUST = None  # set by caller: indices that must stay at their original offsets
 
 
+def build_strpack_tight(orig, strings):
+    """Last resort: 4-byte string alignment and identical strings stored once."""
+    offs, lens = children(orig)
+    out = bytearray(orig[:min(o for o, l in zip(offs, lens) if l)])
+    nos = list(offs); nls = list(lens); seen = {}
+    for i, s in enumerate(strings):
+        if not lens[i]: continue
+        k = orig[offs[i]:offs[i] + lens[i]] if s is None else (s + chr(0)).encode('utf-16le')
+        if k not in seen:
+            out += bytes(-len(out) % 4); seen[k] = len(out); out += k
+        nos[i] = seen[k]; nls[i] = len(k)
+    out += bytes(-len(out) % 16)
+    n = len(offs); ot, lt = struct.unpack_from('<II', orig, 0x20)
+    struct.pack_into('<%dI' % n, out, ot, *nos)
+    struct.pack_into('<%dI' % n, out, lt, *nls)
+    struct.pack_into('<I', out, 0x10, len(out))
+    return bytes(out)
+
+
 def build_strpack_best(orig, strings):
+    """The game reads only the ORIGINAL byte size of each LANG entry; anything past it is stale memory
+    from the previously loaded entry (garbled lines, random freezes). So a pack must never grow."""
     if MUST is not None:
         r = build_strpack_reserved(orig, strings, MUST)
         offs = children(orig)[0]; no = children(r)[0]
@@ -240,15 +261,15 @@ def build_strpack_best(orig, strings):
         assert not bad, ('pinned strings moved', bad)
         STATS['must'] = STATS.get('must', 0) + 1
         return r
-    """Never grow a string pack beyond its original size (the game hangs after a story fight when
-    message files grow), while keeping as many original string offsets as possible."""
-    if COMPACT_ONLY:
-        STATS['compact'] += 1
-        return build_strpack(orig, strings)
-    for name, f in (('pinned', build_strpack_pinned), ('fixed', build_strpack_fixed), ('compact', build_strpack)):
+    fs = (('pinned', build_strpack_pinned), ('fixed', build_strpack_fixed), ('compact', build_strpack), ('tight', build_strpack_tight))
+    for name, f in fs[2:] if COMPACT_ONLY else fs:
         r = f(orig, strings)
-        if len(r) <= len(orig) or name == 'compact':
-            STATS[name] += 1
-            if len(r) > len(orig):
-                STATS.setdefault('grown', []).append(len(r) - len(orig))
-            return r
+        if len(r) <= len(orig):
+            break
+    else:
+        GROWN.append((len(r) - len(orig), [t for t in strings if t]))
+    STATS[name] = STATS.get(name, 0) + 1
+    return r
+
+
+GROWN = []  # packs that still do not fit: their text must be shortened
