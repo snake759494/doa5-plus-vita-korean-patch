@@ -25,7 +25,7 @@ for k in list(ko):
 import re as _re
 for k in list(ko):
     ko[k] = _re.sub(r'레슨\s*(\d+-\d+)\s*[:：]\s*', r'레슨 \1: ', ko[k])
-ko['187'] = '한국어/일본어 음성'
+ko['187'] = '한국어/일본어'  # must fit the 日本語 slot (game reads it by offset)
 jp2ko = {}
 for o in allj:
     k = ko.get(str(o['id']))

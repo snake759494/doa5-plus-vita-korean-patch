@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, os.path.dirname(__file__))
 from spr import read_lnk, ttnl, gxt_list, decode
 
-FD = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', 'fonts'))
+FD = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 HEAVY = os.path.join(FD, 'NanumSquareNeo-eHv.ttf')
 REG = os.path.join(FD, 'NanumSquareNeo-cBd.ttf')
 
@@ -41,11 +41,11 @@ def render(orig, text, italic=True):
     if isinstance(text, dict) and 'caption' in text:
         return caption(orig, text['caption'], tuple(text['box']))
     if isinstance(text, dict):
-        FIT[0] = bool(text.get('fit')); BGCOL[0] = text.get('bgcol')
+        FIT[0] = bool(text.get('fit')); BGCOL[0] = text.get('bgcol'); ALIGN[0] = text.get('align'); SHIFT[0] = text.get('shift', 0)
         try:
             return render(orig, text['text'], text.get('italic', True))
         finally:
-            FIT[0] = False; BGCOL[0] = None
+            FIT[0] = False; BGCOL[0] = None; ALIGN[0] = None; SHIFT[0] = 0
     a = np.array(orig)
     if not isinstance(text, list) and (a[..., 3] > 200).mean() > 0.6 and (a[a.shape[0] // 2, :, 3] > 200).mean() > 0.85:
         # text on an opaque box: refill box with its dominant colour, draw white text
@@ -74,6 +74,8 @@ def render(orig, text, italic=True):
 
 FIT = [False]
 BGCOL = [None]
+ALIGN = [None]
+SHIFT = [0]
 
 
 def _render(orig, text, italic=True):
@@ -134,7 +136,9 @@ def _render(orig, text, italic=True):
         mx0, mx1 = int(mb[1].min()), int(mb[1].max())
         ox0, ox1 = int(an['x0']), int(an['x1'])
         left = ox0 <= max(6, w * 0.04); right = ox1 >= w - 8 and ox0 > w * 0.25
-        if left and not right and ox1 < w - 8:
+        if ALIGN[0] == 'center':
+            dx = int(round((ox0 + ox1) / 2 - (mx0 + mx1) / 2)) + SHIFT[0]
+        elif left and not right and ox1 < w - 8:
             dx = ox0 - mx0
         elif right:
             dx = ox1 - mx1

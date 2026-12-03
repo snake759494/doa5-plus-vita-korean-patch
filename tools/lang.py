@@ -113,7 +113,9 @@ def build_strpack_fixed(orig, strings):
         k = (s + '\0').encode('utf-16le')
         if len(k) <= a16(l):
             out[o:o + a16(l)] = k + b'\0' * (a16(l) - len(k)); nos.append(o)
-        else:
+        else:  # old slot may still be read by offset: put the head of the Korean that fits there
+            cap = a16(l) - 2; head = k[:cap - cap % 2]
+            out[o:o + a16(l)] = head + b'\0' * (a16(l) - len(head))
             nos.append(len(out)); out += k + b'\0' * (a16(len(k)) - len(k))
         nls.append(len(k))
     n = len(offs); ot, lt = struct.unpack_from('<II', orig, 0x20)
